@@ -66,39 +66,47 @@
     </nav>
     <div class="container-fluid px-0">
         <div class="main-content d-flex flex-column mx-auto py-2 px-3">
-            {{-- Header --}}
-            <div class="text-center mb-4">
-                <h3 class="mb-0" style="font-weight: 600; font-size: 18px;">PENGIRIMAN BARANG</h3>
+            {{-- Kop Surat --}}
+            <div class="d-flex align-items-center mb-3 pb-3" style="border-bottom: 1px solid #ccc;">
+                <div>
+                    <img src="{{ asset('logo.png') }}" alt="Logo" style="max-height: 70px; max-width: 150px; object-fit: contain;">
+                </div>
+                <div class="flex-grow-1 ps-3">
+                    <h2 class="mb-1" style="font-weight: bold; font-size: 14px;">PT. ARDANA BALAKOSA PRATAMA</h2>
+                    <p class="mb-0" style="font-size: 11px;">Jl. Raya Hankam No. 10A RT. 005 RW.008, Kel. Jatimurni, Kec. Pondok Melati, Kota Bekasi</p>
+                    <p class="mb-0" style="font-size: 11px;">Phone: 0851 2116 9627 | Email: info@ardanabalakosapratama.co.id | Web: ardanabalakosapratama.co.id</p>
+                </div>
+                <div style="width: 70px;"></div>
             </div>
 
-            {{-- Recipient Info --}}
-            <div class="mb-4">
-                <p class="mb-0" style="font-size: 14px;">Kepada:</p>
-                <p class="mb-0" style="font-size: 14px; font-weight: 600;">{{ $payload['contact']['name'] ?? '-' }}</p>
+            {{-- Header --}}
+            <div class="text-center my-4">
+                <h3 class="mb-0" style="font-weight: 600; font-size: 18px;">PENGIRIMAN BARANG</h3>
             </div>
 
             {{-- General Information --}}
             <div class="row mb-4">
-                <div class="col-md-6">
+                <div class="col-7">
                     <table class="table table-borderless table-sm"
                         style="width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 0;">
                         <tr>
-                            <td style="width: 150px;">Alamat</td>
-                            <td style="width: 16px;">:</td>
-                            <td>{{ $payload['contact']['address'] ?? '-' }}</td>
+                            <td>Kepada :</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: 600;">{{ $payload['contact']['name'] ?? '-' }}</td>
                         </tr>
                     </table>
                 </div>
-                <div class="col-md-6">
+                <div class="col-5">
                     <table class="table table-borderless table-sm"
                         style="width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 0;">
                         <tr>
-                            <td style="width: 150px;">Nomor Pengiriman</td>
+                            <td style="width: 120px;">Nomor</td>
                             <td style="width: 16px;">:</td>
                             <td>{{ $payload['reference_no'] }}</td>
                         </tr>
                         <tr>
-                            <td style="width: 150px;">Tanggal Pengiriman</td>
+                            <td style="width: 120px;">Tanggal</td>
                             <td style="width: 16px;">:</td>
                             <td>{{ $payload['formatted_date'] ?? '-' }}</td>
                         </tr>
